@@ -1,4 +1,4 @@
-//=======================================================================================================================
+﻿//=======================================================================================================================
 //
 // 										    DxLibとDear ImGuiをDirectX 11環境で接続し、
 //                                      初期化、フレーム処理、画像表示などを簡単に扱うためのライブラリです
@@ -14,7 +14,7 @@
 //											LICENSE : MIT LICENSE
 //
 //							WARNING : 今後 APIの名前空間のアクセスの仕方 / API名 / 挙動の変更の可能性があります。
-//                                                    version 0.2.2
+//                                                    version 0.2.3
 // ---------------------------------------------------Design references----------------------------------------------------
 //                                              Dear ImGui ライブラリ Omar Cornut様
 //                                                     raylib / rlImGui
@@ -43,14 +43,14 @@
 
 #define DXLIMGUI_VERSION_MAJOR 0
 #define DXLIMGUI_VERSION_MINOR 2
-#define DXLIMGUI_VERSION_PATCH 2
+#define DXLIMGUI_VERSION_PATCH 3
 
 #define DXLIMGUI_VERSION_NUM \
 	(DXLIMGUI_VERSION_MAJOR * 10000 + \
 	 DXLIMGUI_VERSION_MINOR * 100 + \
 	 DXLIMGUI_VERSION_PATCH)
 
-#define DXLIMGUI_VERSION_STRING "0.2.2"
+#define DXLIMGUI_VERSION_STRING "0.2.3"
 
 // ============================================================
 // Link mode
@@ -161,20 +161,16 @@
     #pragma warning(pop)
 #endif
 
-#if __has_include(<imgui.h>)
-    #include <imgui.h> // Dear ImGui
+#if !__has_include(<imgui.h>)
+    #error "[DxLImGui] imgui.h was not found. Check your include directories."
 #else
-    //NOTE : imgui.hをincludeしてください
-    #error "imgui.hをincludeしてください"
-#endif
+    #include <imgui.h>
 
-#ifndef IMGUI_VERSION_NUM
-    #error "Dear ImGui is required."
-#endif
-
-// DxLImGuiは同梱版と同じDear ImGui 1.92.xを対象にします。
-#if IMGUI_VERSION_NUM < 19200 || IMGUI_VERSION_NUM >= 19300
-    #error "DxLImGui requires Dear ImGui 1.92.x."
+    #if !defined(IMGUI_VERSION_NUM)
+        #error "[DxLImGui] IMGUI_VERSION_NUM is missing. Check imgui.h and its source encoding."
+    #elif IMGUI_VERSION_NUM < 19200 || IMGUI_VERSION_NUM >= 19300
+        #error "[DxLImGui] Unsupported Dear ImGui version. Requires 1.92.x."
+    #endif
 #endif
 
 

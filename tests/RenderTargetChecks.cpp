@@ -1,4 +1,4 @@
-#include "RenderTargetChecks.h"
+﻿#include "RenderTargetChecks.h"
 
 #include <DxLImGui/DxLImGui.h>
 

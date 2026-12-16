@@ -1,4 +1,4 @@
-#include <DxLImGui/DxLImGui.h>
+﻿#include <DxLImGui/DxLImGui.h>
 #include "ResourceSafetyChecks.h"
 
 #include "DxLib.h"

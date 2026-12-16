@@ -1,4 +1,4 @@
-# DxLImGui v0.2.2 Release Package
+# DxLImGui v0.2.3 Release Package
 
 DxLImGuiは、Windows上でDxLibとDear ImGuiのDirectX 11バックエンドを
 接続するためのC++ライブラリです。
@@ -27,6 +27,15 @@ DxLImGuiはDxLib 3.24fで動作確認しています。
 - DxLib 3.24f
 
 同梱しているDear ImGuiのバージョンは1.92.6 WIPです。
+対応範囲は 1.92.x です。ヘッダーと実装には同じ版を使用してください。
+
+### 文字コード
+
+DxLImGui のソースとヘッダーは BOM 付き UTF-8 のまま使用してください。
+DxLib のヘッダーに UTF-8 以外のファイルがある場合、プロジェクト全体に
+`/utf-8` を指定すると警告 C4828 が出ることがあります。
+付属プロジェクトと同じ設定にするには、Dear ImGui の .cpp のみを選択し、
+プロパティの「C/C++」→「コマンド ライン」→「追加のオプション」に `/utf-8` を指定します。
 
 ## ZIPの構成
 
